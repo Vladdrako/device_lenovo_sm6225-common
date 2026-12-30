@@ -87,10 +87,15 @@ BOARD_KERNEL_CMDLINE += \
     msm_rtb.filter=0x237 \
     service_locator.enable=1 \
     swiotlb=2048 \
-    cgroup.memory=nokmem \
+    cgroup.memory=nokmem
+
+# Bring-up: kernel console on the 2-wire GENI UART (ttyMSM0, 2 Mbaud)
+ifneq ($(TARGET_BUILD_VARIANT),user)
+BOARD_KERNEL_CMDLINE += \
     console=ttyMSM0,2000000n8 \
-    printk.devkmsg=on ignore_loglevel \
+    printk.devkmsg=on ignore_loglevel
 #    earlycon=msm_geni_serial,0x4a90000
+endif
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 TARGET_KERNEL_CONFIG := grass-perf_defconfig
 TARGET_KERNEL_CLANG_COMPILE := true

@@ -11,10 +11,11 @@ ro.bpf.kver_override=5.10.239
 
 # LMKD
 ro.lmk.use_psi=true
+ro.lmk.use_minfree_levels=false
 ro.lmk.use_new_strategy=true
 ro.lmk.kill_heaviest_task=true
 ro.lmk.psi_partial_stall_ms=50
-ro.lmk.psi_complete_stall_ms=120
+ro.lmk.psi_complete_stall_ms=200
 ro.lmk.swap_free_low_percentage=5
 ro.lmk.swap_util_max=90
 ro.lmk.thrashing_limit=30

@@ -87,6 +87,7 @@ BOARD_KERNEL_CMDLINE += \
     msm_rtb.filter=0x237 \
     service_locator.enable=1 \
     swiotlb=2048 \
+    cgroup.memory=nokmem \
     console=ttyMSM0,2000000n8 \
     printk.devkmsg=on ignore_loglevel \
 #    earlycon=msm_geni_serial,0x4a90000

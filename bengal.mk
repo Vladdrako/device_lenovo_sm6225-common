@@ -238,6 +238,17 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/gpio-keys.kl:$(TARGET_COPY_OUT_SYSTEM)/usr/keylayout/gpio-keys.kl
 
+# Logd
+# Bring-up: mirror main/system/radio/crash into the kernel log
+# (serial console). sscrpcd crash-loops every 25ms while the ADSP sensor PD
+# is down and would flood the console.
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.logd.kernel=true \
+    ro.logd.kmsg_mirror=true \
+    ro.logd.kmsg_mirror.silence=sscrpcd
+endif
+
 # LiveDisplay
 PRODUCT_PACKAGES += \
     vendor.lineage.livedisplay-service.sdm
